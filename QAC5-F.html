@@ -20,10 +20,13 @@
   /* ===== 浮動視窗：右下角圓形按鈕，點開展開對話框 ===== */
   df-messenger {
     z-index: 999;
+    position: fixed;   /* 浮動版必須：固定在視窗右下角 */
+    bottom: 20px;
+    right: 20px;
 
     --df-messenger-chat-window-width: 380px;
     --df-messenger-chat-window-height: 580px;
-    --df-messenger-chat-window-offset: 20px;
+    --df-messenger-chat-window-offset: 16px;
     --df-messenger-chat-border-radius: 22px;
     --df-messenger-chat-window-box-shadow: 0 12px 48px rgba(31, 58, 95, .28);
 
@@ -45,6 +48,7 @@
     /* ===== 標題列：C5 藍 → 青漸層 ===== */
     --df-messenger-titlebar-background: linear-gradient(135deg, #4381dd 0%, #44b4cf 100%);
     --df-messenger-titlebar-padding: 14px 16px;
+    --df-messenger-titlebar-font-color: #ffffff;
     --df-messenger-titlebar-title-font-size: 18px;
     --df-messenger-titlebar-title-font-weight: 700;
     --df-messenger-titlebar-title-letter-spacing: .5px;
@@ -130,11 +134,13 @@
   }
   @media (max-width: 480px) {
     df-messenger {
+      bottom: 12px;
+      right: 12px;
       --df-messenger-chat-window-width: calc(100vw - 24px);
       --df-messenger-chat-window-height: calc(100vh - 110px);
       --df-messenger-chat-window-offset: 12px;
     }
-    .c5-teaser { right: 12px; }
+    .c5-teaser { right: 12px; bottom: 92px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .c5-teaser { animation: none; display: none; }
