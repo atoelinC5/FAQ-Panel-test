@@ -345,6 +345,17 @@
   window.addEventListener('orientationchange', onResize);
   if (window.visualViewport) window.visualViewport.addEventListener('resize', onResize);
 
+  /* ---- 輸入法（注音／拼音／日文）選字時按 Enter 不送出 ----
+     df-messenger 的 Enter 處理沒有檢查 isComposing，選字中的 Enter 會被當成送出並清空輸入框，
+     輸入法隨後又把選好的字填回，造成「送出後文字沒清掉」。 */
+  var compEndAt = 0;
+  host.addEventListener('compositionend', function () { compEndAt = Date.now(); }, true);
+  host.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    // Chrome：isComposing / keyCode 229；Safari：compositionend 先於 keydown，用時間窗補抓
+    if (e.isComposing || e.keyCode === 229 || Date.now() - compEndAt < 60) e.stopImmediatePropagation();
+  }, true);
+
   /* ---- 初始化 ---- */
   var sp = read(KEY_POS);
   if (sp && typeof sp.bottom === 'number') pos = { side: sp.side === 'left' ? 'left' : 'right', right: EDGE, bottom: sp.bottom };
